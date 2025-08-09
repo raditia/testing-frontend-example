@@ -1,0 +1,53 @@
+{
+  "name": "vue-integration-test-boilerplate",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test:combined": "./scripts/run-tests-with-coverage.sh",
+    "test:unit:coverage": "vitest run tests/unit --coverage",
+    "test:coverage": "npm run test:unit:coverage",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:unit": "vitest run tests/unit",
+    "test:unit:watch": "vitest tests/unit",
+    "test:e2e": "playwright test",
+    "test:e2e:headed": "playwright test --headed",
+    "test:e2e:debug": "playwright test --debug",
+    "test:cucumber": "BASE_URL=http://localhost:5173 cucumber-js tests/features/*.feature --require tests/step-definitions",
+    "test:cucumber:headed": "BASE_URL=http://localhost:5173 HEADLESS=false cucumber-js tests/features/*.feature --require tests/step-definitions",
+    "test:cucumber:slow": "BASE_URL=http://localhost:5173 SLOWMO=100 cucumber-js tests/features/*.feature --require tests/step-definitions",
+    "test:all": "npm run test:unit && npm run test:e2e && npm run test:cucumber",
+    "test:integration": "npm run test:e2e && npm run test:cucumber",
+    "test:screenshots": "rm -rf screenshots && npm run test:e2e",
+    "lint": "eslint . --ext .vue,.js,.jsx --fix --ignore-path .gitignore",
+    "format": "prettier --write src/",
+    "reports:cucumber": "open reports/cucumber-report.html",
+    "reports:playwright": "npx playwright show-report",
+    "reports:coverage": "open coverage/combined/index.html"
+  },
+  "dependencies": {
+    "pinia": "^2.1.7",
+    "vue": "^3.4.0",
+    "vue-router": "^4.2.5"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^10.0.0",
+    "@cucumber/pretty-formatter": "^1.0.0",
+    "@playwright/test": "^1.40.0",
+    "@vitejs/plugin-vue": "^5.0.0",
+    "@vitest/coverage-v8": "^1.6.1",
+    "@vue/eslint-config-prettier": "^8.0.0",
+    "@vue/test-utils": "^2.4.0",
+    "eslint": "^8.57.0",
+    "eslint-plugin-vue": "^9.17.0",
+    "jsdom": "^23.0.0",
+    "nyc": "^17.1.0",
+    "pixelmatch": "^7.1.0",
+    "prettier": "^3.0.0",
+    "sharp": "^0.34.3",
+    "vite": "^5.0.0",
+    "vitest": "^1.0.0",
+    "wait-on": "^8.0.4"
+  }
+}
